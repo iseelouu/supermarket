@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class InventoryItem {
     private final Product product;
-    private final double quantity;
+    private double quantity;
     private final LocalDate arrivalDate;
     private final LocalDate expirationDate;
     private int discount;
@@ -63,6 +63,18 @@ public class InventoryItem {
         }
 
         this.discount = discount;
+    }
+
+    public void reduceQuantity(double quantityToReduce) {
+        if (quantityToReduce <= 0 || !Double.isFinite(quantityToReduce)) {
+            throw new IllegalArgumentException("Количество для списания должно быть положительным и конечным");
+        }
+
+        if (quantityToReduce > quantity) {
+            throw new IllegalArgumentException("Нельзя списать больше товара, чем есть в партии");
+        }
+
+        this.quantity -= quantityToReduce;
     }
 
 }

@@ -4,9 +4,11 @@ package org.supermarket.model;
  * Категории товаров в супермаркете.
  */
 public enum ProductCategory {
-    FOOD,
-    DRINKS,
-    HOUSEHOLD,
-    PERSONAL_CARE,
-    OTHER
+    MEAT,
+    BAKERY,
+    DAIRY,
+    FRUITS_VEGETABLES,
+    HOUSEHOLD_CHEMICALS,
+    GROCERIES,
+    ALCOHOL
 }
