@@ -24,6 +24,7 @@ public class DeliveryEvent extends Event{
         this.warehouse = warehouse;
     }
 
+    @Override
     public void process() {
         warehouse.addItem(inventoryItem);
     }
