@@ -1,6 +1,8 @@
+
 package org.supermarket.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,26 +10,28 @@ public class Purchase {
     private final Customer customer;
     private final List<PurchaseItem> items;
     private final BigDecimal totalPrice;
+    private final LocalDateTime purchaseTime;
 
     public Purchase(Customer customer,
                     List<PurchaseItem> items,
-                    BigDecimal totalPrice) {
+                    BigDecimal totalPrice,
+                    LocalDateTime purchaseTime) {
         if (customer == null) {
-            throw new IllegalArgumentException("Неккоректное значение для customer");
+            throw new IllegalArgumentException("Некорректное значение для customer");
         }
         this.customer = customer;
 
         if (items == null || items.contains(null)) {
-            throw new IllegalArgumentException("Неккоректные значения для items");
+            throw new IllegalArgumentException("Некорректные значения для items");
         }
 
-        if(items.isEmpty()) {
+        if (items.isEmpty()) {
             throw new IllegalArgumentException("Список позиций не должен быть пустым");
         }
         this.items = new ArrayList<>(items);
 
         if (totalPrice == null || totalPrice.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Неккоректные значения для totalPrice");
+            throw new IllegalArgumentException("Некорректные значения для totalPrice");
         }
 
         BigDecimal calculatedTotalPrice = BigDecimal.ZERO;
@@ -41,6 +45,11 @@ public class Purchase {
         }
 
         this.totalPrice = totalPrice;
+
+        if (purchaseTime == null) {
+            throw new IllegalArgumentException("Время покупки не может быть null");
+        }
+        this.purchaseTime = purchaseTime;
     }
 
     public Customer getCustomer() {
@@ -53,5 +62,9 @@ public class Purchase {
 
     public BigDecimal getTotalPrice() {
         return totalPrice;
+    }
+
+    public LocalDateTime getPurchaseTime() {
+        return purchaseTime;
     }
 }

@@ -13,7 +13,7 @@ public class ExpirationEvent extends Event {
         super(eventTime);
 
         if (currentDate == null) {
-            throw new IllegalArgumentException("currentTime не должен быть null");
+            throw new IllegalArgumentException("currentDate не должен быть null");
         }
 
         if (expirationService == null) {
@@ -26,6 +26,7 @@ public class ExpirationEvent extends Event {
 
     @Override
     public void process() {
-        expirationService.removeExpiredItems(currentDate);
+
+        expirationService.removeExpiredItems(currentDate, getEventTime());
     }
 }

@@ -4,6 +4,7 @@ import org.supermarket.model.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.*;
 
 public class PurchaseService {
@@ -17,13 +18,17 @@ public class PurchaseService {
         this.salesFloor= salesFloor;
     }
 
-    public Optional<Purchase> makePurchase(Customer customer, Random random) {
+    public Optional<Purchase> makePurchase(Customer customer, Random random, LocalDateTime purchaseTime) {
         if (customer == null) {
             throw new IllegalArgumentException("Покупатель не может быть null");
         }
 
         if (random == null) {
             throw new IllegalArgumentException("Генератор случайных чисел не может быть null");
+        }
+
+        if (purchaseTime == null) {
+            throw new IllegalArgumentException("Время покупки не может быть null");
         }
 
         List<Product> preferredProducts = customer.getPreferredProducts();
@@ -94,7 +99,7 @@ public class PurchaseService {
             totalPrice = totalPrice.add(purchaseItem.getTotalPrice());
         }
 
-        Purchase purchase = new Purchase(customer, purchaseItems, totalPrice);
+        Purchase purchase = new Purchase(customer, purchaseItems, totalPrice, purchaseTime);
 
         return Optional.of(purchase);
     }
