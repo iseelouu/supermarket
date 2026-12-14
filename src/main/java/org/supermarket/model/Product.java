@@ -1,6 +1,7 @@
 package org.supermarket.model;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class Product {
     private final String name;
@@ -44,5 +45,28 @@ public class Product {
 
     public BigDecimal getPrice() {
         return price;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Product product = (Product) obj;
+
+        return name.equals(product.name)
+                && productType == product.productType
+                && productCategory == product.productCategory
+                && price.compareTo(product.price) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, productType, productCategory, price.stripTrailingZeros());
     }
 }
