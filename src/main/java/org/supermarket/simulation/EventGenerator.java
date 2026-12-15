@@ -1,4 +1,3 @@
-
 package org.supermarket.simulation;
 
 import org.supermarket.event.*;
@@ -14,6 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Генератор событий симуляции работы супермаркета.
+ * Создает события поставок, перемещений, покупок,
+ * списаний и установки скидок.
+ */
 public class EventGenerator {
     private final Random random;
     private final EventQueue eventQueue;
@@ -187,6 +191,14 @@ public class EventGenerator {
         inventoryItems.remove(randomItem);
     }
 
+    /**
+     * Генерирует заданное количество поставок и связанных
+     * с ними событий перемещения товаров в торговый зал.
+     *
+     * @param count количество поставок
+     * @throws IllegalArgumentException если количество отрицательное
+     *         или превышает количество доступных партий
+     */
     public void generateDeliveryEvents(int count) {
         if (count < 0) {
             throw new IllegalArgumentException("Количество событий не может быть отрицательным");
@@ -203,11 +215,17 @@ public class EventGenerator {
         }
     }
 
+    /**
+     * Определяет случайное время перемещения товара после поставки
+     * с задержкой не более 120 минут и до закрытия супермаркета.
+     *
+     * @param deliveryTime время поставки
+     * @return модельное время перемещения товара
+     */
     private LocalDateTime getMoveEventTime(LocalDateTime deliveryTime) {
         LocalDateTime closingTime = deliveryTime.toLocalDate().atTime(18, 0);
 
-        long minutesUntilClosing =
-                java.time.Duration.between(deliveryTime, closingTime).toMinutes();
+        long minutesUntilClosing = java.time.Duration.between(deliveryTime, closingTime).toMinutes();
 
         int maxDelay = (int) Math.min(120, minutesUntilClosing - 1);
         int delay = random.nextInt(maxDelay) + 1;
@@ -215,6 +233,13 @@ public class EventGenerator {
         return deliveryTime.plusMinutes(delay);
     }
 
+    /**
+     * Определяет случайное время покупки после первого перемещения
+     * товара в пределах рабочего времени и периода симуляции.
+     *
+     * @return модельное время покупки или null, если подходящее
+     *         время определить невозможно
+     */
     private LocalDateTime getRandomPurchaseTime() {
         if (firstMoveEventTime == null) {
             return null;
@@ -257,6 +282,14 @@ public class EventGenerator {
         eventQueue.addEvent(purchaseEvent);
     }
 
+    /**
+     * Выполняет заданное количество попыток генерации
+     * событий покупки после первого перемещения товаров
+     * в торговый зал.
+     *
+     * @param count количество попыток генерации событий покупки
+     * @throws IllegalArgumentException если количество отрицательное
+     */
     public void generatePurchaseEvents(int count) {
         if (count < 0) {
             throw new IllegalArgumentException("Количество событий не может быть отрицательным");
@@ -275,6 +308,10 @@ public class EventGenerator {
         eventQueue.addEvent(discountEvent);
     }
 
+    /**
+     * Генерирует события установки скидок на каждый
+     * день симуляции в 09:01.
+     */
     public void generateDiscountEvents() {
         for (int i = 0; i < simulationDays; i++) {
             LocalDate date = startDate.plusDays(i);
@@ -289,6 +326,11 @@ public class EventGenerator {
 
         eventQueue.addEvent(expirationEvent);
     }
+
+    /**
+     * Генерирует события списания просроченных товаров
+     * на каждый день симуляции в 09:00.
+     */
     public void generateExpirationEvents() {
         for (int i = 0; i < simulationDays; i++) {
             LocalDate date = startDate.plusDays(i);

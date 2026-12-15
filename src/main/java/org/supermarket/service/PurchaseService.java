@@ -7,9 +7,19 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.*;
 
+/**
+ * Сервис для совершения покупок в торговом зале
+ * с учетом предпочтений и бюджета покупателя.
+ */
 public class PurchaseService {
     private final SalesFloor salesFloor;
 
+    /**
+     * Создает сервис совершения покупок.
+     *
+     * @param salesFloor торговый зал супермаркета
+     * @throws IllegalArgumentException если торговый зал равен null
+     */
     public PurchaseService(SalesFloor salesFloor) {
         if (salesFloor == null) {
             throw new IllegalArgumentException("Торговый зал не может быть null");
@@ -18,6 +28,19 @@ public class PurchaseService {
         this.salesFloor= salesFloor;
     }
 
+    /**
+     * Формирует покупку с учетом предпочтений и бюджета покупателя,
+     * доступного количества товаров и действующих скидок.
+     * Случайным образом определяет количество приобретаемых товаров
+     * и уменьшает их остатки в торговом зале.
+     *
+     * @param customer покупатель
+     * @param random генератор случайных чисел
+     * @param purchaseTime модельное время покупки
+     * @return совершенная покупка или пустой Optional,
+     *         если покупатель ничего не приобрел
+     * @throws IllegalArgumentException если любой из параметров равен null
+     */
     public Optional<Purchase> makePurchase(Customer customer, Random random, LocalDateTime purchaseTime) {
         if (customer == null) {
             throw new IllegalArgumentException("Покупатель не может быть null");

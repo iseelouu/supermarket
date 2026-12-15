@@ -5,11 +5,24 @@ import org.supermarket.service.InventoryService;
 
 import java.time.LocalDateTime;
 
+/**
+ * Событие перемещения товара со склада в торговый зал.
+ */
 public class MoveToSalesFloorEvent extends Event {
     private final InventoryService inventoryService;
     private final double quantity;
     private final InventoryItem inventoryItem;
 
+    /**
+     * Создает событие перемещения товара в торговый зал.
+     *
+     * @param eventTime модельное время перемещения
+     * @param inventoryService сервис перемещения товаров
+     * @param quantity количество перемещаемого товара
+     * @param inventoryItem исходная партия товара
+     * @throws IllegalArgumentException если передан null
+     *         или количество не является положительным конечным числом
+     */
     public MoveToSalesFloorEvent(LocalDateTime eventTime,
                                  InventoryService inventoryService,
                                  double quantity,
@@ -33,6 +46,10 @@ public class MoveToSalesFloorEvent extends Event {
         this.inventoryService = inventoryService;
     }
 
+    /**
+     * Выполняет перемещение заданного количества товара
+     * со склада в торговый зал.
+     */
     @Override
     public void process() {
         inventoryService.moveToSalesFloor(inventoryItem, quantity);

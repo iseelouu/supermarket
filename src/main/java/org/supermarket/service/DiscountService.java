@@ -6,9 +6,19 @@ import org.supermarket.model.SalesFloor;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * Сервис для установки скидок на товары в торговом зале
+ * в зависимости от оставшегося срока годности.
+ */
 public class DiscountService {
     private final SalesFloor salesFloor;
 
+    /**
+     * Создает сервис управления скидками.
+     *
+     * @param salesFloor торговый зал супермаркета
+     * @throws IllegalArgumentException если торговый зал равен null
+     */
     public DiscountService(SalesFloor salesFloor) {
         if (salesFloor == null) {
             throw new IllegalArgumentException("Торговый зал не может быть null");
@@ -16,6 +26,13 @@ public class DiscountService {
         this.salesFloor = salesFloor;
     }
 
+    /**
+     * Устанавливает скидки для всех партий товаров
+     * в торговом зале в зависимости от оставшегося срока годности.
+     *
+     * @param currentDate текущая модельная дата
+     * @throws IllegalArgumentException если текущая дата равна null
+     */
     public void applyDiscount(LocalDate currentDate) {
         if (currentDate == null) {
             throw new IllegalArgumentException("Текущая дата не может быть null");

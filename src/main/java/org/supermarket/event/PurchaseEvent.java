@@ -9,12 +9,26 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
 
+/**
+ * Событие совершения покупки покупателем
+ * в определенный момент модельного времени.
+ */
 public class PurchaseEvent extends Event {
     private final Customer customer;
     private final PurchaseService purchaseService;
     private final Random random;
     private final PurchaseHistory purchaseHistory;
 
+    /**
+     * Создает событие покупки.
+     *
+     * @param eventTime модельное время покупки
+     * @param customer покупатель
+     * @param purchaseService сервис совершения покупок
+     * @param random генератор случайных чисел
+     * @param purchaseHistory история покупок
+     * @throws IllegalArgumentException если любой из параметров равен null
+     */
     public PurchaseEvent(LocalDateTime eventTime, Customer customer,
                          PurchaseService purchaseService, Random random, PurchaseHistory purchaseHistory) {
         super(eventTime);
@@ -41,6 +55,10 @@ public class PurchaseEvent extends Event {
         this.purchaseHistory = purchaseHistory;
     }
 
+    /**
+     * Выполняет попытку совершения покупки и добавляет
+     * успешную покупку в историю.
+     */
     @Override
     public void process() {
         Optional<Purchase> purchase = purchaseService.makePurchase(customer, random, getEventTime());

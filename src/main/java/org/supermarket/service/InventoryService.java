@@ -4,10 +4,22 @@ import org.supermarket.model.InventoryItem;
 import org.supermarket.model.SalesFloor;
 import org.supermarket.model.Warehouse;
 
+/**
+ * Сервис для перемещения партий товаров
+ * со склада в торговый зал.
+ */
 public class InventoryService {
     private final Warehouse warehouse;
     private final SalesFloor salesFloor;
 
+    /**
+     * Создает сервис управления перемещением товаров.
+     *
+     * @param warehouse склад супермаркета
+     * @param salesFloor торговый зал супермаркета
+     * @throws IllegalArgumentException если склад
+     *         или торговый зал равны null
+     */
     public InventoryService(Warehouse warehouse, SalesFloor salesFloor) {
         if (warehouse == null) {
             throw new IllegalArgumentException("Неккоректные значения для warehouse");
@@ -21,6 +33,18 @@ public class InventoryService {
         this.warehouse = warehouse;
     }
 
+    /**
+     * Перемещает указанное количество товара
+     * из партии на складе в торговый зал.
+     * Создает новую партию в торговом зале
+     * и уменьшает количество исходной партии.
+     *
+     * @param item исходная партия товара на складе
+     * @param quantity количество перемещаемого товара
+     * @throws IllegalArgumentException если партия равна null,
+     *         отсутствует на складе, количество некорректно
+     *         или превышает остаток товара
+     */
     public void moveToSalesFloor(InventoryItem item, double quantity) {
         if (item == null) {
             throw new IllegalArgumentException("Неккоректные значения для item");
@@ -49,5 +73,4 @@ public class InventoryService {
         item.reduceQuantity(quantity);
 
     }
-
 }
