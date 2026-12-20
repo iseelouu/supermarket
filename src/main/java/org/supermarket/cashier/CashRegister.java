@@ -63,17 +63,28 @@ public class CashRegister implements Runnable{
      */
     @Override
     public void run() {
-        while(!Thread.currentThread().isInterrupted()) {
+        while (!Thread.currentThread().isInterrupted()) {
             try {
                 PurchaseRequest request = purchaseRequestsQueue.take();
-                synchronized (purchaseService) {
-                    Optional<Purchase> purchase = purchaseService.makePurchase(request.getCustomer(), random, request.getPurchaseTime());
-                    if (purchase.isPresent()) {
-                        purchaseHistory.addPurchase(purchase.get());
+
+                try {
+                    synchronized (purchaseService) {
+                        Optional<Purchase> purchase = purchaseService.makePurchase(
+                                request.getCustomer(),
+                                random,
+                                request.getPurchaseTime()
+                        );
+
+                        if (purchase.isPresent()) {
+                            purchaseHistory.addPurchase(purchase.get());
+                        }
                     }
+                } finally {
+                    request.markCompleted();
                 }
-            }catch (InterruptedException e){
-                    Thread.currentThread().interrupt();
+
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
         }
     }
