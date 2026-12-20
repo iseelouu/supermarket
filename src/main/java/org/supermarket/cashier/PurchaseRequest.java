@@ -3,6 +3,7 @@ package org.supermarket.cashier;
 import org.supermarket.model.Customer;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * Представляет заявку на обслуживание покупателя на кассе.
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 public class PurchaseRequest {
     private final Customer customer;
     private final LocalDateTime purchaseTime;
+    private final CountDownLatch completed = new CountDownLatch(1);
 
     /**
      * Создаёт заявку на обслуживание покупателя.
@@ -50,4 +52,22 @@ public class PurchaseRequest {
     public LocalDateTime getPurchaseTime() {
         return purchaseTime;
     }
+
+    /**
+     * Отмечает завершение обработки заявки
+     * и позволяет ожидающим потокам продолжить выполнение.
+     */
+    public void markCompleted() {
+        completed.countDown();
+    }
+
+    /**
+     * Ожидает завершения обработки заявки.
+     *
+     * @throws InterruptedException если ожидание было прервано
+     */
+    public void awaitCompletion() throws InterruptedException {
+        completed.await();
+    }
+
 }
