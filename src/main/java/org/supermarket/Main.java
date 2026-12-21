@@ -6,6 +6,7 @@ import org.supermarket.service.*;
 import org.supermarket.event.EventQueue;
 import org.supermarket.simulation.*;
 import org.supermarket.observer.PurchaseNotificationObserver;
+import org.supermarket.cashier.CashRegisterManager;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -16,7 +17,7 @@ import java.util.Random;
 import java.time.LocalDateTime;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException{
         Warehouse warehouse = new Warehouse();
         SalesFloor salesFloor = new SalesFloor();
 
@@ -55,7 +56,7 @@ public class Main {
         EventQueue eventQueue = new EventQueue();
 
         SimulationClock clock = new SimulationClock(LocalDateTime.of(2026, 12, 14, 9, 0));
-        Random random = new Random(42);
+        Random random = new Random(20);
 
         Simulation simulation = new Simulation(clock, eventQueue, random);
 
@@ -80,7 +81,17 @@ public class Main {
         eventGenerator.generateDiscountEvents();
         eventGenerator.generateExpirationEvents();
 
-        simulation.run();
+        boolean multithreading = true;
+
+        if (multithreading) {
+            CashRegisterManager manager = new CashRegisterManager(
+                    3, purchaseService, purchaseHistory, random
+            );
+
+            simulation.run(manager);
+        } else {
+            simulation.run();
+        }
 
         System.out.println("Количество успешных покупок: " + purchaseHistory.getPurchases().size());
 

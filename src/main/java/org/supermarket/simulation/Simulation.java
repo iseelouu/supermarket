@@ -2,6 +2,8 @@ package org.supermarket.simulation;
 
 import org.supermarket.event.Event;
 import org.supermarket.event.EventQueue;
+import org.supermarket.cashier.CashRegisterManager;
+import org.supermarket.event.PurchaseEvent;
 
 import java.util.Random;
 
@@ -13,6 +15,7 @@ public class Simulation {
     private final SimulationClock clock;
     private final EventQueue eventQueue;
     private final Random random;
+
 
     /**
      * Создаёт симуляцию с заданными модельными часами
@@ -52,6 +55,38 @@ public class Simulation {
             clock.advanceTo(event.getEventTime());
 
             event.process();
+        }
+    }
+
+    /**
+     * Выполняет симуляцию с использованием нескольких касс.
+     *
+     * @param manager менеджер касс
+     * @throws IllegalArgumentException если менеджер равен null
+     * @throws InterruptedException если выполнение было прервано
+     */
+    public void run(CashRegisterManager manager) throws InterruptedException {
+        if (manager == null) {
+            throw new IllegalArgumentException("manager не может быть null");
+        }
+
+        manager.start();
+
+        try {
+            while (!eventQueue.isEmpty()) {
+                Event event = eventQueue.getNextEvent();
+
+                if (event instanceof PurchaseEvent purchaseEvent) {
+                    clock.advanceTo(event.getEventTime());
+                    manager.submitRequest(purchaseEvent.toRequest());
+                } else {
+                    manager.awaitAllRequests();
+                    clock.advanceTo(event.getEventTime());
+                    event.process();
+                }
+            }
+        } finally {
+            manager.shutdown();
         }
     }
 }

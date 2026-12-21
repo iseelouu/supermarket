@@ -13,6 +13,9 @@ public class PurchaseRequest {
     private final Customer customer;
     private final LocalDateTime purchaseTime;
     private final CountDownLatch completed = new CountDownLatch(1);
+    private PurchaseRequest previousRequest;
+    private boolean submitted;
+    private RuntimeException failure;
 
     /**
      * Создаёт заявку на обслуживание покупателя.
@@ -68,6 +71,29 @@ public class PurchaseRequest {
      */
     public void awaitCompletion() throws InterruptedException {
         completed.await();
+
+        if (failure != null) {
+            throw new IllegalStateException("Ошибка обработки заявки", failure);
+        }
+    }
+
+    void linkAfter(PurchaseRequest previousRequest) {
+        if (submitted) {
+            throw new IllegalStateException("Заявка уже передана");
+        }
+
+        this.previousRequest = previousRequest;
+        this.submitted = true;
+    }
+
+    void awaitPrevious() throws InterruptedException {
+        if (previousRequest != null) {
+            previousRequest.completed.await();
+        }
+    }
+
+    void markFailed(RuntimeException failure) {
+        this.failure = failure;
     }
 
 }

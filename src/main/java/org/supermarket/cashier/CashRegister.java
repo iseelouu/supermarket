@@ -68,6 +68,8 @@ public class CashRegister implements Runnable{
                 PurchaseRequest request = purchaseRequestsQueue.take();
 
                 try {
+                    request.awaitPrevious();
+
                     synchronized (purchaseService) {
                         Optional<Purchase> purchase = purchaseService.makePurchase(
                                 request.getCustomer(),
@@ -79,6 +81,16 @@ public class CashRegister implements Runnable{
                             purchaseHistory.addPurchase(purchase.get());
                         }
                     }
+
+                } catch (RuntimeException e) {
+                    request.markFailed(e);
+
+                } catch (InterruptedException e) {
+                    request.markFailed(
+                            new IllegalStateException("Обработка прервана", e)
+                    );
+                    throw e;
+
                 } finally {
                     request.markCompleted();
                 }

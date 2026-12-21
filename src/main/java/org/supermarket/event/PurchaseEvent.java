@@ -4,6 +4,7 @@ import org.supermarket.model.Customer;
 import org.supermarket.model.Purchase;
 import org.supermarket.model.PurchaseHistory;
 import org.supermarket.service.PurchaseService;
+import org.supermarket.cashier.PurchaseRequest;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -66,5 +67,14 @@ public class PurchaseEvent extends Event {
         if (purchase.isPresent()) {
             purchaseHistory.addPurchase(purchase.get());
         }
+    }
+
+    /**
+     * Создаёт заявку на обслуживание покупателя на кассе.
+     *
+     * @return заявка на обслуживание
+     */
+    public PurchaseRequest toRequest() {
+        return new PurchaseRequest(customer, getEventTime());
     }
 }

@@ -18,6 +18,8 @@ public class CashRegisterManager {
     private final BlockingQueue<PurchaseRequest> purchaseRequestBlockingQueue;
     private final List<Thread> threads;
     private final List<PurchaseRequest> pendingRequests;
+    private boolean started;
+    private boolean closed;
 
     /**
      * Создаёт менеджер с заданным количеством касс
@@ -29,7 +31,7 @@ public class CashRegisterManager {
      * @param random генератор случайных чисел
      * @throws IllegalArgumentException если переданы некорректные данные
      */
-    public CashRegisterManager(int numberOfRegisters, PurchaseService purchaseService, PurchaseHistory purchaseHistory, Random random, List<PurchaseRequest> purchaseRequests) {
+    public CashRegisterManager(int numberOfRegisters, PurchaseService purchaseService, PurchaseHistory purchaseHistory, Random random) {
         if (numberOfRegisters <= 0) {
             throw new IllegalArgumentException("Количество касс должно быть положительным");
         }
@@ -61,6 +63,12 @@ public class CashRegisterManager {
      * Запускает потоки всех касс для обслуживания покупателей.
      */
     public void start() {
+        if (started || closed) {
+            throw new IllegalStateException("Повторный запуск недопустим");
+        }
+
+        started = true;
+
         for (Thread thread : threads) {
             thread.start();
         }
@@ -78,6 +86,17 @@ public class CashRegisterManager {
         if (request == null) {
             throw new IllegalArgumentException("Заявка не может быть null");
         }
+
+        if (!started || closed) {
+            throw new IllegalStateException("Кассы не работают");
+        }
+
+        PurchaseRequest previous = pendingRequests.isEmpty()
+                ? null
+                : pendingRequests.get(pendingRequests.size() - 1);
+
+        request.linkAfter(previous);
+
         purchaseRequestBlockingQueue.put(request);
         pendingRequests.add(request);
     }
@@ -88,11 +107,23 @@ public class CashRegisterManager {
      * @throws InterruptedException если ожидание было прервано
      */
     public void awaitAllRequests() throws InterruptedException {
+        RuntimeException failure = null;
+
         for (PurchaseRequest request : pendingRequests) {
-            request.awaitCompletion();
+            try {
+                request.awaitCompletion();
+            } catch (RuntimeException e) {
+                if (failure == null) {
+                    failure = e;
+                }
+            }
         }
 
         pendingRequests.clear();
+
+        if (failure != null) {
+            throw failure;
+        }
     }
 
     /**
@@ -102,6 +133,8 @@ public class CashRegisterManager {
      * @throws InterruptedException если ожидание было прервано
      */
     public void shutdown() throws InterruptedException {
+        closed = true;
+
         try {
             awaitAllRequests();
         } finally {
