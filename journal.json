@@ -1,0 +1,105 @@
+[ {
+  "sequenceNumber" : 1,
+  "eventType" : "ExpirationEvent",
+  "eventTime" : "2026-12-14T09:00:00"
+}, {
+  "sequenceNumber" : 2,
+  "eventType" : "DiscountEvent",
+  "eventTime" : "2026-12-14T09:01:00"
+}, {
+  "sequenceNumber" : 3,
+  "eventType" : "ExpirationEvent",
+  "eventTime" : "2026-12-15T09:00:00"
+}, {
+  "sequenceNumber" : 4,
+  "eventType" : "DiscountEvent",
+  "eventTime" : "2026-12-15T09:01:00"
+}, {
+  "sequenceNumber" : 5,
+  "eventType" : "DeliveryEvent",
+  "eventTime" : "2026-12-15T09:21:00"
+}, {
+  "sequenceNumber" : 6,
+  "eventType" : "MoveToSalesFloorEvent",
+  "eventTime" : "2026-12-15T09:27:00"
+}, {
+  "sequenceNumber" : 7,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T09:28:00"
+}, {
+  "sequenceNumber" : 8,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T09:28:00"
+}, {
+  "sequenceNumber" : 9,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T12:19:00"
+}, {
+  "sequenceNumber" : 10,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T14:09:00"
+}, {
+  "sequenceNumber" : 11,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T14:46:00"
+}, {
+  "sequenceNumber" : 12,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T15:28:00"
+}, {
+  "sequenceNumber" : 13,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T15:48:00"
+}, {
+  "sequenceNumber" : 14,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-15T16:53:00"
+}, {
+  "sequenceNumber" : 15,
+  "eventType" : "ExpirationEvent",
+  "eventTime" : "2026-12-16T09:00:00"
+}, {
+  "sequenceNumber" : 16,
+  "eventType" : "DiscountEvent",
+  "eventTime" : "2026-12-16T09:01:00"
+}, {
+  "sequenceNumber" : 17,
+  "eventType" : "DeliveryEvent",
+  "eventTime" : "2026-12-16T14:30:00"
+}, {
+  "sequenceNumber" : 18,
+  "eventType" : "MoveToSalesFloorEvent",
+  "eventTime" : "2026-12-16T14:39:00"
+}, {
+  "sequenceNumber" : 19,
+  "eventType" : "ExpirationEvent",
+  "eventTime" : "2026-12-17T09:00:00"
+}, {
+  "sequenceNumber" : 20,
+  "eventType" : "DiscountEvent",
+  "eventTime" : "2026-12-17T09:01:00"
+}, {
+  "sequenceNumber" : 21,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-17T11:37:00"
+}, {
+  "sequenceNumber" : 22,
+  "eventType" : "DeliveryEvent",
+  "eventTime" : "2026-12-17T12:13:00"
+}, {
+  "sequenceNumber" : 23,
+  "eventType" : "MoveToSalesFloorEvent",
+  "eventTime" : "2026-12-17T13:42:00"
+}, {
+  "sequenceNumber" : 24,
+  "eventType" : "PurchaseEvent",
+  "eventTime" : "2026-12-17T15:22:00"
+}, {
+  "sequenceNumber" : 25,
+  "eventType" : "ExpirationEvent",
+  "eventTime" : "2026-12-18T09:00:00"
+}, {
+  "sequenceNumber" : 26,
+  "eventType" : "DiscountEvent",
+  "eventTime" : "2026-12-18T09:01:00"
+} ]

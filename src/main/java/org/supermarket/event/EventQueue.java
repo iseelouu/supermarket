@@ -4,19 +4,37 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 /**
- * Очередь событий симуляции с приоритетом
- * по модельному времени.
+ * Очередь событий с приоритетом по модельному времени
+ * и порядку добавления.
  */
 public class EventQueue {
-    private final PriorityQueue<Event> priorityQueue;
+
+    private record ScheduledEvent(Event event, long order) {
+    }
+
+    private long nextOrder = 0;
+
+    private final PriorityQueue<ScheduledEvent> priorityQueue;
 
     /**
-     * Создает пустую очередь событий с приоритетом
-     * по возрастанию модельного времени.
+     * Создаёт пустую очередь событий.
      */
     public EventQueue() {
-        Comparator<Event> comparator = (event1, event2) ->
-                event1.getEventTime().compareTo(event2.getEventTime());
+        Comparator<ScheduledEvent> comparator = new Comparator<>() {
+
+            @Override
+            public int compare(ScheduledEvent item1, ScheduledEvent item2) {
+
+                int timeComparison = item1.event().getEventTime()
+                        .compareTo(item2.event().getEventTime());
+
+                if (timeComparison != 0) {
+                    return timeComparison;
+                }
+
+                return Long.compare(item1.order(), item2.order());
+            }
+        };
 
         this.priorityQueue = new PriorityQueue<>(comparator);
     }
@@ -25,32 +43,41 @@ public class EventQueue {
      * Добавляет событие в очередь.
      *
      * @param event добавляемое событие
-     * @throws IllegalArgumentException если событие равно null
      */
     public void addEvent(Event event) {
         if (event == null) {
             throw new IllegalArgumentException("event не может быть null");
         }
 
-        priorityQueue.add(event);
+        priorityQueue.add(new ScheduledEvent(event, nextOrder++));
     }
 
     /**
-     * Извлекает и удаляет событие с наиболее ранним
-     * модельным временем.
+     * Извлекает следующее событие.
      *
      * @return следующее событие или null, если очередь пуста
      */
     public Event getNextEvent() {
-        return priorityQueue.poll();
+        ScheduledEvent item = priorityQueue.poll();
+
+        return item == null ? null : item.event();
     }
 
     /**
-     * Проверяет, пуста ли очередь событий.
+     * Проверяет, пуста ли очередь.
      *
-     * @return true, если очередь не содержит событий
+     * @return true, если очередь пуста
      */
     public boolean isEmpty() {
-       return priorityQueue.isEmpty();
+        return priorityQueue.isEmpty();
+    }
+
+    /**
+     * Возвращает количество оставшихся событий.
+     *
+     * @return количество событий в очереди
+     */
+    public int size() {
+        return priorityQueue.size();
     }
 }

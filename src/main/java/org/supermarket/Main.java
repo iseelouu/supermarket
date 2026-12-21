@@ -136,5 +136,9 @@ public class Main {
         storage.save(Path.of("report.json"), reportData);
 
         System.out.println("\nОтчёт сохранён в report.json");
+
+        storage.save(Path.of("journal.json"), simulation.getJournal());
+
+        System.out.println("Журнал событий сохранён в journal.json");
     }
 }
