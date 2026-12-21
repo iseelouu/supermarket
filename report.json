@@ -1,0 +1,25 @@
+{
+  "from" : "2026-12-14T09:00:00",
+  "to" : "2026-12-18T18:00:00",
+  "revenueByCategory" : {
+    "FRUITS_VEGETABLES" : 132.00
+  },
+  "bestSellingProducts" : [ {
+    "product" : {
+      "name" : "Яблоки",
+      "productType" : "WEIGHT",
+      "productCategory" : "FRUITS_VEGETABLES",
+      "price" : 120.00
+    },
+    "quantity" : 1.1
+  } ],
+  "writeOffs" : [ {
+    "product" : {
+      "name" : "Хлеб",
+      "productType" : "PIECE",
+      "productCategory" : "BAKERY",
+      "price" : 50.00
+    },
+    "quantity" : 15.0
+  } ]
+}

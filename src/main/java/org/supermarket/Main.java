@@ -130,5 +130,11 @@ public class Main {
         System.out.println("\nСписанные товары:");
 
         writeOffs.forEach((product, quantity) -> System.out.println(product.getName() + ": " + quantity));
+
+        SalesReportData reportData = SalesReportData.fromReport(salesReport, from, to);
+
+        storage.save(Path.of("report.json"), reportData);
+
+        System.out.println("\nОтчёт сохранён в report.json");
     }
 }

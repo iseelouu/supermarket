@@ -1,0 +1,7 @@
+package org.supermarket.storage;
+
+/**
+ * Хранит данные товара и его количество для отчёта.
+ */
+public record ProductQuantityData(ProductData product, double quantity) {
+}
