@@ -23,4 +23,20 @@ public record InventoryItemData(ProductData product, double quantity, LocalDate 
                 discount
         );
     }
+
+    /**
+     * Формирует данные на основе существующей партии товара.
+     *
+     * @param item партия товара
+     * @return данные партии
+     */
+    public static InventoryItemData fromInventoryItem(InventoryItem item) {
+        return new InventoryItemData(
+                ProductData.fromProduct(item.getProduct()),
+                item.getQuantity(),
+                item.getArrivalDate(),
+                item.getExpirationDate(),
+                item.getDiscount()
+        );
+    }
 }

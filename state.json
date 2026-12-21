@@ -1,0 +1,165 @@
+{
+  "input" : {
+    "startDate" : "2026-12-14",
+    "simulationDays" : 5,
+    "seed" : 20,
+    "numberOfRegisters" : 3,
+    "deliveryCount" : 3,
+    "purchaseCount" : 10,
+    "inventoryItems" : [ {
+      "product" : {
+        "name" : "Молоко",
+        "productType" : "PIECE",
+        "productCategory" : "DAIRY",
+        "price" : 100.00
+      },
+      "quantity" : 20.0,
+      "arrivalDate" : "2026-12-14",
+      "expirationDate" : "2026-12-20",
+      "discount" : 0
+    }, {
+      "product" : {
+        "name" : "Хлеб",
+        "productType" : "PIECE",
+        "productCategory" : "BAKERY",
+        "price" : 50.00
+      },
+      "quantity" : 15.0,
+      "arrivalDate" : "2026-12-14",
+      "expirationDate" : "2026-12-16",
+      "discount" : 0
+    }, {
+      "product" : {
+        "name" : "Яблоки",
+        "productType" : "WEIGHT",
+        "productCategory" : "FRUITS_VEGETABLES",
+        "price" : 120.00
+      },
+      "quantity" : 10.5,
+      "arrivalDate" : "2026-12-14",
+      "expirationDate" : "2026-12-18",
+      "discount" : 0
+    } ],
+    "customers" : [ {
+      "budget" : 500.00,
+      "preferredProducts" : [ {
+        "name" : "Молоко",
+        "productType" : "PIECE",
+        "productCategory" : "DAIRY",
+        "price" : 100.00
+      }, {
+        "name" : "Хлеб",
+        "productType" : "PIECE",
+        "productCategory" : "BAKERY",
+        "price" : 50.00
+      } ],
+      "preferredCategories" : [ "DAIRY" ]
+    }, {
+      "budget" : 300.00,
+      "preferredProducts" : [ {
+        "name" : "Яблоки",
+        "productType" : "WEIGHT",
+        "productCategory" : "FRUITS_VEGETABLES",
+        "price" : 120.00
+      } ],
+      "preferredCategories" : [ "FRUITS_VEGETABLES" ]
+    }, {
+      "budget" : 200.00,
+      "preferredProducts" : [ ],
+      "preferredCategories" : [ ]
+    } ]
+  },
+  "currentTime" : "2026-12-15T14:09:00",
+  "remainingEvents" : 16,
+  "warehouse" : [ {
+    "product" : {
+      "name" : "Яблоки",
+      "productType" : "WEIGHT",
+      "productCategory" : "FRUITS_VEGETABLES",
+      "price" : 120.00
+    },
+    "quantity" : 0.0,
+    "arrivalDate" : "2026-12-14",
+    "expirationDate" : "2026-12-18",
+    "discount" : 0
+  } ],
+  "salesFloor" : [ {
+    "product" : {
+      "name" : "Яблоки",
+      "productType" : "WEIGHT",
+      "productCategory" : "FRUITS_VEGETABLES",
+      "price" : 120.00
+    },
+    "quantity" : 9.4,
+    "arrivalDate" : "2026-12-14",
+    "expirationDate" : "2026-12-18",
+    "discount" : 0
+  } ],
+  "purchases" : [ {
+    "customer" : {
+      "budget" : 200.00,
+      "preferredProducts" : [ ],
+      "preferredCategories" : [ ]
+    },
+    "items" : [ {
+      "inventoryItem" : {
+        "product" : {
+          "name" : "Яблоки",
+          "productType" : "WEIGHT",
+          "productCategory" : "FRUITS_VEGETABLES",
+          "price" : 120.00
+        },
+        "quantity" : 9.4,
+        "arrivalDate" : "2026-12-14",
+        "expirationDate" : "2026-12-18",
+        "discount" : 0
+      },
+      "quantity" : 1.1,
+      "totalPrice" : 132.00
+    } ],
+    "totalPrice" : 132.00,
+    "purchaseTime" : "2026-12-15T14:09:00"
+  } ],
+  "writeOffs" : [ ],
+  "journal" : [ {
+    "sequenceNumber" : 1,
+    "eventType" : "ExpirationEvent",
+    "eventTime" : "2026-12-14T09:00:00"
+  }, {
+    "sequenceNumber" : 2,
+    "eventType" : "DiscountEvent",
+    "eventTime" : "2026-12-14T09:01:00"
+  }, {
+    "sequenceNumber" : 3,
+    "eventType" : "ExpirationEvent",
+    "eventTime" : "2026-12-15T09:00:00"
+  }, {
+    "sequenceNumber" : 4,
+    "eventType" : "DiscountEvent",
+    "eventTime" : "2026-12-15T09:01:00"
+  }, {
+    "sequenceNumber" : 5,
+    "eventType" : "DeliveryEvent",
+    "eventTime" : "2026-12-15T09:21:00"
+  }, {
+    "sequenceNumber" : 6,
+    "eventType" : "MoveToSalesFloorEvent",
+    "eventTime" : "2026-12-15T09:27:00"
+  }, {
+    "sequenceNumber" : 7,
+    "eventType" : "PurchaseEvent",
+    "eventTime" : "2026-12-15T09:28:00"
+  }, {
+    "sequenceNumber" : 8,
+    "eventType" : "PurchaseEvent",
+    "eventTime" : "2026-12-15T09:28:00"
+  }, {
+    "sequenceNumber" : 9,
+    "eventType" : "PurchaseEvent",
+    "eventTime" : "2026-12-15T12:19:00"
+  }, {
+    "sequenceNumber" : 10,
+    "eventType" : "PurchaseEvent",
+    "eventTime" : "2026-12-15T14:09:00"
+  } ]
+}
