@@ -1,0 +1,83 @@
+{
+  "startDate": "2026-12-14",
+  "simulationDays": 5,
+  "seed": 20,
+  "numberOfRegisters": 3,
+  "deliveryCount": 3,
+  "purchaseCount": 10,
+  "inventoryItems": [
+    {
+      "product": {
+        "name": "Молоко",
+        "productType": "PIECE",
+        "productCategory": "DAIRY",
+        "price": 100.00
+      },
+      "quantity": 20,
+      "arrivalDate": "2026-12-14",
+      "expirationDate": "2026-12-20",
+      "discount": 0
+    },
+    {
+      "product": {
+        "name": "Хлеб",
+        "productType": "PIECE",
+        "productCategory": "BAKERY",
+        "price": 50.00
+      },
+      "quantity": 15,
+      "arrivalDate": "2026-12-14",
+      "expirationDate": "2026-12-16",
+      "discount": 0
+    },
+    {
+      "product": {
+        "name": "Яблоки",
+        "productType": "WEIGHT",
+        "productCategory": "FRUITS_VEGETABLES",
+        "price": 120.00
+      },
+      "quantity": 10.5,
+      "arrivalDate": "2026-12-14",
+      "expirationDate": "2026-12-18",
+      "discount": 0
+    }
+  ],
+  "customers": [
+    {
+      "budget": 500.00,
+      "preferredProducts": [
+        {
+          "name": "Молоко",
+          "productType": "PIECE",
+          "productCategory": "DAIRY",
+          "price": 100.00
+        },
+        {
+          "name": "Хлеб",
+          "productType": "PIECE",
+          "productCategory": "BAKERY",
+          "price": 50.00
+        }
+      ],
+      "preferredCategories": ["DAIRY"]
+    },
+    {
+      "budget": 300.00,
+      "preferredProducts": [
+        {
+          "name": "Яблоки",
+          "productType": "WEIGHT",
+          "productCategory": "FRUITS_VEGETABLES",
+          "price": 120.00
+        }
+      ],
+      "preferredCategories": ["FRUITS_VEGETABLES"]
+    },
+    {
+      "budget": 200.00,
+      "preferredProducts": [],
+      "preferredCategories": []
+    }
+  ]
+}
