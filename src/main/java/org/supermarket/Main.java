@@ -4,7 +4,10 @@ import org.supermarket.model.ProductCategory;
 import org.supermarket.observer.PurchaseNotificationObserver;
 import org.supermarket.simulation.SimulationSession;
 import org.supermarket.storage.*;
+import org.supermarket.report.DiscountComparison;
+import org.supermarket.report.DiscountResult;
 
+import java.util.List;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
@@ -23,21 +26,37 @@ public class Main {
         SimulationStateStorage stateStorage = new SimulationStateStorage();
 
         boolean multithreading = true;
-        String mode = "new";
+        String mode = "compare";
+
+        if (mode.equals("compare")) {
+            SimulationInput input = storage.load(Path.of("input.json"), SimulationInput.class);
+
+            DiscountComparison comparison = new DiscountComparison();
+
+            List<DiscountResult> results = comparison.compare(input, multithreading);
+
+            System.out.println("Сравнение правил скидок:\n");
+
+            for (DiscountResult result : results) {
+                System.out.println("Правило: " + result.policy());
+                System.out.println("Выручка: " + result.totalRevenue() + " руб.");
+                System.out.println("Количество покупок: " + result.purchaseCount());
+                System.out.println();
+            }
+
+            storage.save(Path.of("discount-comparison.json"), results);
+
+            return;
+        }
 
         SimulationSession session;
 
         if (mode.equals("new")) {
-            SimulationInput input = storage.load(
-                    Path.of("input.json"),
-                    SimulationInput.class
-            );
+            SimulationInput input = storage.load(Path.of("input.json"), SimulationInput.class);
 
             session = new SimulationSession(input);
 
-            session.getPurchaseHistory().addObserver(
-                    new PurchaseNotificationObserver()
-            );
+            session.getPurchaseHistory().addObserver(new PurchaseNotificationObserver());
 
             session.run(multithreading, 10);
 
@@ -54,21 +73,14 @@ public class Main {
             System.out.println("Модельное время: " + session.getCurrentTime());
             System.out.println("Оставшиеся события: " + session.getRemainingEvents());
 
-            session.getPurchaseHistory().addObserver(
-                    new PurchaseNotificationObserver()
-            );
+            session.getPurchaseHistory().addObserver(new PurchaseNotificationObserver());
 
             session.run(multithreading);
 
         } else if (mode.equals("replay")) {
-            SimulationInput input = storage.load(
-                    Path.of("input.json"),
-                    SimulationInput.class
-            );
+            SimulationInput input = storage.load(Path.of("input.json"), SimulationInput.class);
 
-            session = stateStorage.replay(
-                    input, Path.of("journal.json")
-            );
+            session = stateStorage.replay(input, Path.of("journal.json"));
 
             System.out.println("Симуляция воспроизведена по журналу");
 
@@ -78,44 +90,31 @@ public class Main {
 
         SalesReportData report = session.getReport();
 
-        System.out.println(
-                "\nКоличество успешных покупок: "
-                        + session.getPurchaseHistory().getPurchases().size()
-        );
+        System.out.println("\nКоличество успешных покупок: " + session.getPurchaseHistory().getPurchases().size());
 
         System.out.println("\nВыручка по категориям:");
 
-        for (Map.Entry<ProductCategory, BigDecimal> entry
-                : report.revenueByCategory().entrySet()) {
+        for (Map.Entry<ProductCategory, BigDecimal> entry : report.revenueByCategory().entrySet()) {
 
-            System.out.println(
-                    entry.getKey() + ": " + entry.getValue() + " руб."
-            );
+            System.out.println(entry.getKey() + ": " + entry.getValue() + " руб.");
         }
 
         System.out.println("\nСамые ходовые товары:");
 
         for (ProductQuantityData item : report.bestSellingProducts()) {
-            System.out.println(
-                    item.product().name() + ": " + item.quantity()
-            );
+            System.out.println(item.product().name() + ": " + item.quantity());
         }
 
         System.out.println("\nСписанные товары:");
 
         for (ProductQuantityData item : report.writeOffs()) {
-            System.out.println(
-                    item.product().name() + ": " + item.quantity()
-            );
+            System.out.println(item.product().name() + ": " + item.quantity());
         }
 
         storage.save(Path.of("report.json"), report);
 
         if (!mode.equals("replay")) {
-            storage.save(
-                    Path.of("journal.json"),
-                    session.getJournal()
-            );
+            storage.save(Path.of("journal.json"), session.getJournal());
         }
 
         System.out.println("\nОтчёт сохранён в report.json");

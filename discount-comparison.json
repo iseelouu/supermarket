@@ -1,0 +1,13 @@
+[ {
+  "policy" : "STANDARD",
+  "totalRevenue" : 132.00,
+  "purchaseCount" : 1
+}, {
+  "policy" : "MODERATE",
+  "totalRevenue" : 132.00,
+  "purchaseCount" : 1
+}, {
+  "policy" : "AGGRESSIVE",
+  "totalRevenue" : 376.80,
+  "purchaseCount" : 2
+} ]

@@ -62,7 +62,7 @@ public class SimulationSession {
                 new InventoryService(warehouse, salesFloor);
 
         DiscountService discountService =
-                new DiscountService(salesFloor);
+                new DiscountService(salesFloor, input.discountPolicy());
 
         ExpirationService expirationService =
                 new ExpirationService(salesFloor, writeOffHistory);

@@ -7,31 +7,46 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Сервис для установки скидок на товары в торговом зале
- * в зависимости от оставшегося срока годности.
+ * Устанавливает скидки на товары торгового зала
+ * согласно выбранному правилу.
  */
 public class DiscountService {
+
     private final SalesFloor salesFloor;
+    private final DiscountPolicy policy;
 
     /**
-     * Создает сервис управления скидками.
+     * Создаёт сервис со стандартным правилом скидок.
      *
-     * @param salesFloor торговый зал супермаркета
-     * @throws IllegalArgumentException если торговый зал равен null
+     * @param salesFloor торговый зал
      */
     public DiscountService(SalesFloor salesFloor) {
-        if (salesFloor == null) {
-            throw new IllegalArgumentException("Торговый зал не может быть null");
-        }
-        this.salesFloor = salesFloor;
+        this(salesFloor, DiscountPolicy.STANDARD);
     }
 
     /**
-     * Устанавливает скидки для всех партий товаров
-     * в торговом зале в зависимости от оставшегося срока годности.
+     * Создаёт сервис с выбранным правилом скидок.
+     *
+     * @param salesFloor торговый зал
+     * @param policy правило установки скидок
+     */
+    public DiscountService(SalesFloor salesFloor, DiscountPolicy policy) {
+        if (salesFloor == null) {
+            throw new IllegalArgumentException("Торговый зал не может быть null");
+        }
+
+        if (policy == null) {
+            throw new IllegalArgumentException("Правило скидок не может быть null");
+        }
+
+        this.salesFloor = salesFloor;
+        this.policy = policy;
+    }
+
+    /**
+     * Устанавливает скидки для всех партий товаров торгового зала.
      *
      * @param currentDate текущая модельная дата
-     * @throws IllegalArgumentException если текущая дата равна null
      */
     public void applyDiscount(LocalDate currentDate) {
         if (currentDate == null) {
@@ -39,17 +54,13 @@ public class DiscountService {
         }
 
         for (InventoryItem item : salesFloor.getInventory()) {
-            long daysLeft = ChronoUnit.DAYS.between(currentDate, item.getExpirationDate());
+            long daysLeft = ChronoUnit.DAYS.between(
+                    currentDate, item.getExpirationDate()
+            );
 
-            if (daysLeft == 2) {
-                item.setDiscount(20);
-            } else if (daysLeft == 1) {
-                item.setDiscount(50);
-            } else if (daysLeft == 0) {
-                item.setDiscount(70);
-            } else {
-                item.setDiscount(0);
-            }
+            int discount = policy.calculateDiscount(daysLeft);
+
+            item.setDiscount(discount);
         }
     }
 }

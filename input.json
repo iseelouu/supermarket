@@ -5,6 +5,7 @@
   "numberOfRegisters": 3,
   "deliveryCount": 3,
   "purchaseCount": 10,
+  "discountPolicy": "STANDARD",
   "inventoryItems": [
     {
       "product": {
