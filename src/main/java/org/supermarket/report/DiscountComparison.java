@@ -22,11 +22,7 @@ public class DiscountComparison {
      * @return результаты сравнения
      * @throws InterruptedException если выполнение было прервано
      */
-    public List<DiscountResult> compare(
-            SimulationInput input,
-            boolean multithreading
-    ) throws InterruptedException {
-
+    public List<DiscountResult> compare(SimulationInput input, boolean multithreading) throws InterruptedException {
         if (input == null) {
             throw new IllegalArgumentException("Исходные данные не могут быть null");
         }
@@ -43,9 +39,7 @@ public class DiscountComparison {
 
             BigDecimal totalRevenue = BigDecimal.ZERO;
 
-            for (BigDecimal amount :
-                    session.getReport().revenueByCategory().values()) {
-
+            for (BigDecimal amount : session.getReport().revenueByCategory().values()) {
                 totalRevenue = totalRevenue.add(amount);
             }
 

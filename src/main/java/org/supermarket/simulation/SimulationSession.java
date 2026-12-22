@@ -58,25 +58,14 @@ public class SimulationSession {
             customers.add(customerData.toCustomer());
         }
 
-        InventoryService inventoryService =
-                new InventoryService(warehouse, salesFloor);
-
-        DiscountService discountService =
-                new DiscountService(salesFloor, input.discountPolicy());
-
-        ExpirationService expirationService =
-                new ExpirationService(salesFloor, writeOffHistory);
+        InventoryService inventoryService = new InventoryService(warehouse, salesFloor);
+        DiscountService discountService = new DiscountService(salesFloor, input.discountPolicy());
+        ExpirationService expirationService = new ExpirationService(salesFloor, writeOffHistory);
 
         this.purchaseService = new PurchaseService(salesFloor);
-
         this.eventQueue = new EventQueue();
-
-        this.clock = new SimulationClock(
-                input.startDate().atTime(9, 0)
-        );
-
+        this.clock = new SimulationClock(input.startDate().atTime(9, 0));
         this.random = new Random(input.seed());
-
         this.simulation = new Simulation(clock, eventQueue, random);
 
         EventGenerator eventGenerator = new EventGenerator(
@@ -145,15 +134,10 @@ public class SimulationSession {
      * @return данные отчёта
      */
     public SalesReportData getReport() {
-        SalesReport report = new SalesReport(
-                purchaseHistory, writeOffHistory
-        );
+        SalesReport report = new SalesReport(purchaseHistory, writeOffHistory);
 
         LocalDateTime from = input.startDate().atTime(9, 0);
-
-        LocalDateTime to = input.startDate()
-                .plusDays(input.simulationDays() - 1)
-                .atTime(18, 0);
+        LocalDateTime to = input.startDate().plusDays(input.simulationDays() - 1).atTime(18, 0);
 
         return SalesReportData.fromReport(report, from, to);
     }

@@ -54,9 +54,7 @@ public class DiscountService {
         }
 
         for (InventoryItem item : salesFloor.getInventory()) {
-            long daysLeft = ChronoUnit.DAYS.between(
-                    currentDate, item.getExpirationDate()
-            );
+            long daysLeft = ChronoUnit.DAYS.between(currentDate, item.getExpirationDate());
 
             int discount = policy.calculateDiscount(daysLeft);
 

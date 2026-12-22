@@ -19,14 +19,12 @@ import java.util.Map;
  */
 public class Main {
 
-    public static void main(String[] args)
-            throws IOException, InterruptedException {
-
+    public static void main(String[] args) throws IOException, InterruptedException {
         JsonStorage storage = new JsonStorage();
         SimulationStateStorage stateStorage = new SimulationStateStorage();
 
         boolean multithreading = true;
-        String mode = "compare";
+        String mode = "new";
 
         if (mode.equals("compare")) {
             SimulationInput input = storage.load(Path.of("input.json"), SimulationInput.class);

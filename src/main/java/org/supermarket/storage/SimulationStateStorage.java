@@ -13,7 +13,6 @@ import java.util.List;
  * симуляции супермаркета.
  */
 public class SimulationStateStorage {
-
     private final JsonStorage storage = new JsonStorage();
 
     /**
@@ -23,11 +22,9 @@ public class SimulationStateStorage {
      * @param session текущая симуляция
      * @throws IOException если возникла ошибка записи
      */
-    public void save(Path path, SimulationSession session)
-            throws IOException {
+    public void save(Path path, SimulationSession session) throws IOException {
 
-        SimulationStateData state =
-                SimulationStateData.fromSession(session);
+        SimulationStateData state = SimulationStateData.fromSession(session);
 
         storage.save(path, state);
     }
@@ -40,23 +37,17 @@ public class SimulationStateStorage {
      * @throws IOException если возникла ошибка чтения
      * @throws InterruptedException если выполнение было прервано
      */
-    public SimulationSession load(Path path)
-            throws IOException, InterruptedException {
+    public SimulationSession load(Path path) throws IOException, InterruptedException {
 
-        SimulationStateData state = storage.load(
-                path, SimulationStateData.class
-        );
+        SimulationStateData state = storage.load(path, SimulationStateData.class);
 
         if (state == null) {
             throw new IllegalArgumentException("Отсутствует состояние симуляции");
         }
 
-        SimulationSession session = replay(
-                state.input(), state.journal()
-        );
+        SimulationSession session = replay(state.input(), state.journal());
 
-        SimulationStateData restoredState =
-                SimulationStateData.fromSession(session);
+        SimulationStateData restoredState = SimulationStateData.fromSession(session);
 
         if (!state.equals(restoredState)) {
             throw new IllegalStateException(
@@ -109,9 +100,7 @@ public class SimulationStateStorage {
     public SimulationSession replay(SimulationInput input, Path path)
             throws IOException, InterruptedException {
 
-        EventLogEntry[] entries = storage.load(
-                path, EventLogEntry[].class
-        );
+        EventLogEntry[] entries = storage.load(path, EventLogEntry[].class);
 
         if (entries == null) {
             throw new IllegalArgumentException("Журнал событий отсутствует");

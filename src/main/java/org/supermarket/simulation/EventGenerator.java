@@ -130,28 +130,6 @@ public class EventGenerator {
         return customers.get(i);
     }
 
-    private InventoryItem getRandomInventoryItemWarehouse() {
-        List<InventoryItem> warehouseItems = warehouse.getInventory();
-
-        if (warehouseItems.isEmpty()) {
-            throw new IllegalStateException("Нет доступных партий товаров на складе");
-        }
-
-        int i = random.nextInt(warehouseItems.size());
-        return warehouseItems.get(i);
-    }
-
-    private InventoryItem getRandomInventoryItemSalesfloor() {
-        List<InventoryItem> salesfloorItems = salesFloor.getInventory();
-
-        if (salesfloorItems.isEmpty()) {
-            throw new IllegalStateException("Нет доступных партий товаров в торговом зале");
-        }
-
-        int i = random.nextInt(salesfloorItems.size());
-        return salesfloorItems.get(i);
-    }
-
     private LocalDateTime getRandomEventTime() {
         int day = random.nextInt(simulationDays);
         int hour = random.nextInt(9) + 9;
@@ -260,7 +238,14 @@ public class EventGenerator {
                 return null;
             }
 
-            randomTime = nextDate.atTime(9, 0);
+            randomTime = nextDate.atTime(9, 2);
+        }
+
+        LocalDateTime earliestPurchaseTime =
+                randomTime.toLocalDate().atTime(9, 2);
+
+        if (randomTime.isBefore(earliestPurchaseTime)) {
+            randomTime = earliestPurchaseTime;
         }
 
         return randomTime;

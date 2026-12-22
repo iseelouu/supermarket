@@ -13,8 +13,7 @@ public record ProductData(
         String name,
         ProductType productType,
         ProductCategory productCategory,
-        BigDecimal price
-) {
+        BigDecimal price) {
 
     /**
      * Создаёт товар на основе сохранённых данных.

@@ -62,7 +62,7 @@ public class InventoryItem {
     }
 
     /**
-     * Возвращает дату поступления партии.
+     * Возвращает дату окончания срока годности партии.
      */
     public LocalDate getExpirationDate() {
         return expirationDate;
@@ -108,7 +108,7 @@ public class InventoryItem {
      * Уменьшает количество товара в партии.
      *
      * @param quantityToReduce количество товара,
-     *                         на которое уменьшается остаток
+     *                      на которое уменьшается остаток
      * @throws IllegalArgumentException если количество
      *         некорректно или превышает текущий остаток
      */

@@ -67,7 +67,8 @@
       "budget" : 200.00,
       "preferredProducts" : [ ],
       "preferredCategories" : [ ]
-    } ]
+    } ],
+    "discountPolicy" : "STANDARD"
   },
   "currentTime" : "2026-12-15T14:09:00",
   "remainingEvents" : 16,

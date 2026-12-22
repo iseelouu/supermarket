@@ -75,7 +75,6 @@ public class PurchaseService {
 
         List<PurchaseItem> purchaseItems = new ArrayList<>();
         BigDecimal remainingBudget = customer.getBudget();
-
         double quantity;
 
         for (InventoryItem item : availableItems) {

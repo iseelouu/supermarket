@@ -81,10 +81,8 @@ public class CashRegister implements Runnable{
                             purchaseHistory.addPurchase(purchase.get());
                         }
                     }
-
                 } catch (RuntimeException e) {
                     request.markFailed(e);
-
                 } catch (InterruptedException e) {
                     request.markFailed(
                             new IllegalStateException("Обработка прервана", e)

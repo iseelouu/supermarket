@@ -21,12 +21,10 @@ public class EventQueue {
      */
     public EventQueue() {
         Comparator<ScheduledEvent> comparator = new Comparator<>() {
-
             @Override
             public int compare(ScheduledEvent item1, ScheduledEvent item2) {
 
-                int timeComparison = item1.event().getEventTime()
-                        .compareTo(item2.event().getEventTime());
+                int timeComparison = item1.event().getEventTime().compareTo(item2.event().getEventTime());
 
                 if (timeComparison != 0) {
                     return timeComparison;

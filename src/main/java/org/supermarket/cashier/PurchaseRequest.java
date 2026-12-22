@@ -77,6 +77,14 @@ public class PurchaseRequest {
         }
     }
 
+    /**
+     * Связывает заявку с предыдущей и отмечает её
+     * подготовленной к передаче на обслуживание.
+     *
+     * @param previousRequest предыдущая заявка
+     *        или null, если заявка первая
+     * @throws IllegalStateException если заявка уже была связана
+     */
     void linkAfter(PurchaseRequest previousRequest) {
         if (submitted) {
             throw new IllegalStateException("Заявка уже передана");
@@ -86,12 +94,23 @@ public class PurchaseRequest {
         this.submitted = true;
     }
 
+    /**
+     * Ожидает завершения обработки предыдущей заявки,
+     * если она существует.
+     *
+     * @throws InterruptedException если ожидание было прервано
+     */
     void awaitPrevious() throws InterruptedException {
         if (previousRequest != null) {
             previousRequest.completed.await();
         }
     }
 
+    /**
+     * Сохраняет ошибку, возникшую при обработке заявки.
+     *
+     * @param failure исключение, возникшее при обслуживании
+     */
     void markFailed(RuntimeException failure) {
         this.failure = failure;
     }

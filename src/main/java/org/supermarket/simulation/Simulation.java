@@ -107,7 +107,7 @@ public class Simulation {
             throw new IllegalArgumentException("Некорректные параметры симуляции");
         }
 
-        List<Event> pendingPurchaseEvents = new ArrayList<>();
+        List<Event> pendingPurchaseEvents = new ArrayList<>(); // промежуточный список ожид. событий покупки
         int processed = 0;
 
         manager.start();

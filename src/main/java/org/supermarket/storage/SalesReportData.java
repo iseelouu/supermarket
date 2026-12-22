@@ -32,8 +32,8 @@ public record SalesReportData(
     public static SalesReportData fromReport(
             SalesReport report,
             LocalDateTime from,
-            LocalDateTime to
-    ) {
+            LocalDateTime to)
+    {
         return new SalesReportData(
                 from,
                 to,
@@ -43,6 +43,13 @@ public record SalesReportData(
         );
     }
 
+    /**
+     * Преобразует соответствия товаров и их количества
+     * в список объектов для сохранения в JSON.
+     *
+     * @param products товары и их количество
+     * @return список данных товаров
+     */
     private static List<ProductQuantityData> convertProducts(
             Map<Product, Double> products
     ) {

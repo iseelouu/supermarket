@@ -91,10 +91,7 @@ public class CashRegisterManager {
             throw new IllegalStateException("Кассы не работают");
         }
 
-        PurchaseRequest previous = pendingRequests.isEmpty()
-                ? null
-                : pendingRequests.get(pendingRequests.size() - 1);
-
+        PurchaseRequest previous = pendingRequests.isEmpty() ? null : pendingRequests.get(pendingRequests.size() - 1);
         request.linkAfter(previous);
 
         purchaseRequestBlockingQueue.put(request);
